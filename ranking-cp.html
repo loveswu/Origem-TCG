@@ -189,7 +189,12 @@ footer a:hover{color:var(--ink)}
 .r-num{text-align:right}
 .more{display:block;margin:28px auto 0;background:none;border:1px solid var(--line);color:var(--ink);font:500 14px "IBM Plex Sans";padding:12px 22px;border-radius:999px;cursor:pointer;transition:border-color .2s}
 .more:hover{border-color:var(--accent)}
-.hl2{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+.hl2{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:40px}
+.hl2 .t125{cursor:pointer;transition:border-color .2s,background .2s}
+.hl2 .t125:hover{border-color:var(--accent)}
+.hl2 .t125.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.hl2 .t125 em{display:inline-block;margin-top:8px;font:500 11px "IBM Plex Mono";letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-style:normal}
+.rk.cut{border-bottom:2px solid var(--accent)}
 .hl2 div{border:1px solid var(--line);border-radius:14px;padding:18px}
 .hl2 b{display:block;font-family:"Big Shoulders Display";font-weight:800;font-size:22px;text-transform:uppercase;line-height:1.05;margin-top:6px}
 .hl2 span{font-size:13px;color:var(--ink-3)}
@@ -249,7 +254,7 @@ const cn=c=>CN[c]||c||'?';
 const nf=n=>Number(n).toLocaleString('pt-BR');
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 const nice=s=>s===s.toLowerCase()||s===s.toUpperCase()?s.toLowerCase().replace(/(^|[\s'-])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()):s;
-let DIV='masters',CT='BR',DATA={},ROWS=[],LIM=100;
+let DIV='masters',CT='BR',DATA={},ROWS=[],LIM=100,T125=false;
 async function load(d){if(DATA[d])return DATA[d];for(const u of [RAW+'cp-'+d+'.json','cp-'+d+'.json']){try{const r=await fetch(u+'?v='+Date.now(),{cache:'no-store'});if(r.ok)return DATA[d]=await r.json()}catch(e){}}return null}
 function countries(d){const c={};d.r.forEach(r=>c[r[2]]=(c[r[2]]||0)+1);const s=document.getElementById('ct');
 s.innerHTML=`<option value="LA">América Latina (${nf(d.r.length)})</option>`+Object.keys(c).sort((a,b)=>c[b]-c[a]).map(k=>`<option value="${k}">${fl(k)} ${E(cn(k))} (${nf(c[k])})</option>`).join('');
@@ -263,9 +268,12 @@ document.getElementById('kick').textContent='Ranking oficial · Temporada 2027 �
 document.getElementById('stats').innerHTML=`<div><b>${nf(rows.length)}</b><span>jogadores com CP ${where}</span></div><div><b>${t?nf(t[3]):'-'}</b><span>pontos do 1º colocado</span></div><div><b>${nf(n100)}</b><span>com 100 CP ou mais</span></div><div><b>${t&&CT!=='LA'?t[0]+'º':'-'}</b><span>posição do 1º na América Latina</span></div>`;
 const up=rows.filter(r=>r[5]>0).sort((a,b)=>b[5]-a[5])[0];
 const hl=[t?['Líder '+where,nice(t[1]),nf(t[3])+' CP'+(CT==='LA'?' · '+cn(t[2]):'')]:null,up?['Quem mais subiu na semana',nice(up[1]),'+'+nf(up[5])+' CP · agora '+nf(up[3])]:null,rows[9]?['Pra entrar no Top 10 '+where,nf(rows[9][3])+' CP','é o que tem o 10º colocado hoje']:null].filter(Boolean);
-document.getElementById('hl').innerHTML=hl.map(h=>`<div><span>${E(h[0])}</span><b>${E(h[1])}</b><span>${E(h[2])}</span></div>`).join('')}
+const cut=d.r[124];const inC=rows.filter(r=>r[0]<=125).length;
+const c125=cut&&DIV==='masters'?`<div class="t125${T125?' on':''}" id="t125" role="button" tabindex="0" aria-pressed="${T125}"><span>Corte do Top 125 da América Latina</span><b>${nf(cut[3])} CP</b><span>${CT==='LA'?'é o que tem o 125º colocado hoje':`${nf(inC)} ${inC===1?'jogador':'jogadores'} ${CT==='BR'?'do Brasil':'de '+E(cn(CT))} dentro do Top 125`}</span><em>${T125?'✓ Mostrando só o Top 125':'Filtrar só o Top 125'}</em></div>`:'';
+document.getElementById('hl').innerHTML=hl.map(h=>`<div><span>${E(h[0])}</span><b>${E(h[1])}</b><span>${E(h[2])}</span></div>`).join('')+c125;
+const tb=document.getElementById('t125');if(tb){const tg=()=>{T125=!T125;LIM=T125?125:100;head(DATA[DIV]);draw()};tb.onclick=tg;tb.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tg()}}}}
 function draw(){const d=DATA[DIV];if(!d)return;const q=norm(document.getElementById('q').value.trim());
-let base=CT==='LA'?d.r:d.r.filter(r=>r[2]===CT);ROWS=base.map((r,i)=>[i+1,r]).filter(x=>!q||norm(x[1][1]).includes(q));
+let base=(CT==='LA'?d.r:d.r.filter(r=>r[2]===CT)).filter(r=>!T125||r[0]<=125);ROWS=base.map((r,i)=>[i+1,r]).filter(x=>!q||norm(x[1][1]).includes(q));
 const L=document.getElementById('list');if(!ROWS.length){L.innerHTML='<div class="empty">Ninguém encontrado com esse nome. Confira a grafia ou troque o país.</div>';document.getElementById('more').hidden=true;return}
 const loc=CT==='LA'?'':'<small>LatAm</small>';
 L.innerHTML=`<div class="rk hd"><span>${CT==='LA'?'Pos.':'Pos. '+E(CT)}</span><span>Jogador</span><span class="r-num">CP</span><span class="r-num h4">Semana</span><span class="r-num h5">Play Points</span></div>`+ROWS.slice(0,LIM).map(([p,r])=>{const w=r[5];
@@ -273,10 +281,10 @@ return `<div class="rk${p<=3&&!q?' t1':''}"><span class="p">${p}${CT==='LA'?'':`
 const m=document.getElementById('more');m.hidden=ROWS.length<=LIM;m.textContent=`Mostrar mais 100 (de ${nf(ROWS.length)})`}
 async function go(){document.getElementById('list').innerHTML='<div class="empty">Carregando…</div>';const d=await load(DIV);
 if(!d){document.getElementById('upd').textContent='Não foi possível carregar o ranking agora. Tente de novo em alguns minutos.';document.getElementById('list').innerHTML='';return}
-LIM=100;countries(d);head(d);draw();
+if(DIV!=='masters')T125=false;LIM=T125?125:100;countries(d);head(d);draw();
 try{const p=new URL(location.href);p.searchParams.set('div',DIV);p.searchParams.set('pais',CT);history.replaceState(null,'',p)}catch(e){}}
 document.querySelectorAll('.dv button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.dv button').forEach(x=>x.setAttribute('aria-pressed',x===b));DIV=b.dataset.d;go()});
-document.getElementById('ct').onchange=e=>{CT=e.target.value;LIM=100;head(DATA[DIV]);draw();try{const p=new URL(location.href);p.searchParams.set('pais',CT);history.replaceState(null,'',p)}catch(e){}};
+document.getElementById('ct').onchange=e=>{CT=e.target.value;LIM=T125?125:100;head(DATA[DIV]);draw();try{const p=new URL(location.href);p.searchParams.set('pais',CT);history.replaceState(null,'',p)}catch(e){}};
 document.getElementById('q').oninput=()=>{LIM=100;draw()};
 document.getElementById('more').onclick=()=>{LIM+=100;draw()};
 try{const p=new URL(location.href).searchParams;const d=p.get('div'),c=p.get('pais');if(['masters','seniors','juniors'].includes(d)){DIV=d;document.querySelectorAll('.dv button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.d===d))}if(c)CT=c.toUpperCase()}catch(e){}
