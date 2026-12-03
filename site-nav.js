@@ -5,6 +5,7 @@
   var GQ = 'https://www.galaxyquest.com.br/';
   var GQIG = 'https://www.instagram.com/galaxy.questtcg/';
   var REPORTS = [
+    { u: 'stuttgart-2026.html', n: 'Stuttgart', t: 'Regional', d: '28 e 29 nov 2026', c: 'Leander Andreichuk, Slowking' },
     { u: 'cl-chiba-2027.html', n: 'CL Chiba', t: 'Champions League', d: '22 e 23 nov 2026', c: 'Hiromu Sasaki, Dragapult ex' },
     { u: 'laic-2027.html', n: 'LAIC 2027', t: 'International', d: '20 a 22 nov 2026', c: "Vinícius Fernandez, N's Zoroark" },
     { u: 'buenos-aires-2026.html', n: 'Buenos Aires', t: 'Special Event', d: '14 e 15 nov 2026', c: 'Calvin Connor, Dragapult ex' },
