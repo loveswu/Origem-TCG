@@ -97,6 +97,27 @@ section{padding:88px 0;border-top:1px solid var(--line)}
 .duo .go{display:inline-block;margin-top:20px;font-size:14px;font-weight:500;border-bottom:1px solid var(--ink);padding-bottom:2px;transition:color .2s,border-color .2s}
 .duo a:hover .go{color:var(--accent);border-color:var(--accent)}
 
+/* compramos */
+.buy{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.buy>div{padding:40px 36px 40px 0}
+.buy>div+div{padding-left:36px;border-left:1px solid var(--line)}
+.buy h3{font-family:"Big Shoulders Display";font-weight:800;font-size:34px;text-transform:uppercase;line-height:1;margin:14px 0 12px}
+.buy p{color:var(--ink-2);font-size:16px;max-width:400px}
+.buy ul{list-style:none;margin-top:16px}
+.buy li{color:var(--ink-2);font-size:15px;padding:8px 0;border-top:1px solid var(--line)}
+.buy li b{color:var(--ink);font-weight:500}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:36px}
+.steps .n{font-family:"Big Shoulders Display";font-weight:800;font-size:40px;color:var(--accent);line-height:1}
+.steps h4{font-size:16px;font-weight:600;margin:8px 0 6px}
+.steps p{color:var(--ink-2);font-size:15px}
+.buy-cta{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:36px;padding:28px 32px;border:1px solid var(--line);background:var(--hover)}
+.buy-cta p{color:var(--ink-2);font-size:15px;max-width:520px}
+.buy-cta strong{display:block;color:var(--ink);font-size:18px;margin-bottom:4px}
+.wa{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);padding:14px 22px;font-weight:600;font-size:15px;transition:background .2s}
+.wa:hover{background:var(--accent)}
+.wa svg{width:18px;height:18px;fill:currentColor}
+@media (max-width:760px){.buy{grid-template-columns:1fr}.buy>div{padding:32px 0}.buy>div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}.steps{grid-template-columns:1fr;gap:20px}.buy-cta{padding:24px 20px}.wa{width:100%;justify-content:center}}
+
 /* about */
 .about{display:grid;grid-template-columns:1fr 1.3fr;gap:64px}
 .about h2{font-size:clamp(36px,5vw,56px)}
@@ -162,6 +183,7 @@ footer a:hover{color:var(--ink)}
 <a href="laboratorio.html">Laboratório</a>
 <a href="torneios.html">Torneios</a>
 <a href="ranking-cp.html">Ranking CP</a>
+<a href="#vender">Vender cartas</a>
 <a class="hot" href="https://chat.whatsapp.com/KGKAxnOhzoTKeKYoR7SDMf" target="_blank" rel="noopener"><span class="lg">Leilões, trocas &amp; coach</span><span class="sm">Leilões</span></a>
 <a class="dx" href="https://www.galaxyquest.com.br/" target="_blank" rel="noopener">Galaxy Quest</a>
 <a class="dx" href="#sobre">Sobre</a>
@@ -214,6 +236,24 @@ footer a:hover{color:var(--ink)}
 <a href="ranking-cp.html"><div class="mono">Novo · ranking oficial · Brasil</div><h3>Ranking de CP</h3><p>A corrida pro Mundial 2027 sem sofrer com o site oficial: os Championship Points de TCG dos brasileiros, com busca por nome e quem mais subiu na semana. Atualizado todo dia.</p><span class="go">Ver o ranking do Brasil</span></a>
 <a href="ranking-cp.html?pais=LA"><div class="mono">América Latina</div><h3>CP na América Latina</h3><p>O ranking de toda a zona América Latina em Masters, Seniors e Juniors, com filtro por país: Argentina, Chile, Peru, México e o resto do continente.</p><span class="go">Ver a América Latina</span></a>
 </div>
+</div></section>
+
+<section id="vender"><div class="wrap">
+<div class="sh"><h2 class="disp">Compramos suas cartas</h2></div>
+<p style="color:var(--ink-2);max-width:640px;margin:-8px 0 28px">Tem carta parada na gaveta? A Origem compra coleção, bulk e cartas avulsas. Você manda as fotos, a gente avalia e faz uma proposta, sem compromisso.</p>
+<div class="buy">
+<div><div class="mono">Volume</div><h3>Bulk</h3><p>Aquela pilha de comuns e incomuns que só ocupa espaço. Compramos por quantidade, sem precisar separar carta por carta.</p>
+<ul><li><b>Comuns e incomuns</b> de qualquer coleção</li><li><b>Holos e reverse holos</b> soltas</li><li><b>Energias e treinadores</b> em quantidade</li></ul></div>
+<div><div class="mono">Avulsas</div><h3>ex e cartas fortes</h3><p>Cartas com valor de mercado e de competitivo. Avaliamos uma a uma, olhando estado e procura atual.</p>
+<ul><li><b>Pokémon ex</b> e Mega ex</li><li><b>Full arts, ilustrações especiais</b> e secretas</li><li><b>Staples do meta</b> do Standard</li></ul></div>
+</div>
+<div class="steps">
+<div><div class="n">01</div><h4>Chama no WhatsApp</h4><p>Conta o que você tem e manda fotos das cartas, frente e verso nas mais caras.</p></div>
+<div><div class="n">02</div><h4>Recebe a proposta</h4><p>A gente avalia o lote e responde com um valor. Se não fizer sentido pra você, tudo bem.</p></div>
+<div><div class="n">03</div><h4>Fecha o negócio</h4><p>Combinamos pagamento e entrega direto pelo WhatsApp, do jeito que for melhor pros dois lados.</p></div>
+</div>
+<div class="buy-cta"><p><strong>Quer vender?</strong>Fala direto com o responsável pelas compras da Origem.</p>
+<a class="wa" href="https://wa.me/5511988343637?text=Oi%21%20Vi%20no%20site%20da%20Origem%20TCG%20que%20voc%C3%AAs%20compram%20cartas.%20Quero%20vender%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.9 2.3 1 2.5c.1.2 1.7 2.6 4.2 3.7 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg>Vender pelo WhatsApp</a></div>
 </div></section>
 
 <section id="patrocinador"><div class="wrap sp">
